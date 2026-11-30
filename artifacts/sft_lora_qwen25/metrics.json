@@ -1,0 +1,128 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_source": "Qwen/Qwen2.5-0.5B-Instruct (local cache)",
+  "device": "cuda",
+  "config": {
+    "seed": 42,
+    "max_length": 192,
+    "epochs": 3,
+    "batch_size": 3,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05
+  },
+  "train_samples": 18,
+  "validation_samples": 6,
+  "total_parameters": 495114112,
+  "trainable_parameters": 1081344,
+  "trainable_ratio": 0.0021840298504761666,
+  "optimizer_steps": 18,
+  "elapsed_seconds": 7.848579500001506,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5669372876485189,
+      "validation_loss": 0.41599874198436737
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5241680890321732,
+      "validation_loss": 0.3696853742003441
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3815185527006785,
+      "validation_loss": 0.2761398106813431
+    }
+  ],
+  "baseline_validation_accuracy": 0.3333333333333333,
+  "adapted_validation_accuracy": 1.0,
+  "baseline_predictions": [
+    {
+      "text": "校园邮箱怎么开通",
+      "expected": "Q",
+      "prediction": "P",
+      "confidence": 0.5544951558113098
+    },
+    {
+      "text": "体育馆需要提前几天预约",
+      "expected": "Q",
+      "prediction": "P",
+      "confidence": 0.6151114702224731
+    },
+    {
+      "text": "寝室漏水报修后一直没人来检查",
+      "expected": "C",
+      "prediction": "P",
+      "confidence": 0.5434055924415588
+    },
+    {
+      "text": "操场夜间照明不足，跑步看不清",
+      "expected": "C",
+      "prediction": "P",
+      "confidence": 0.528252124786377
+    },
+    {
+      "text": "心理咨询老师很认真地听完了我的问题",
+      "expected": "P",
+      "prediction": "P",
+      "confidence": 0.6074815988540649
+    },
+    {
+      "text": "新生答疑群里的回复及时又清楚",
+      "expected": "P",
+      "prediction": "P",
+      "confidence": 0.6845123767852783
+    }
+  ],
+  "adapted_predictions": [
+    {
+      "text": "校园邮箱怎么开通",
+      "expected": "Q",
+      "prediction": "Q",
+      "confidence": 0.5908308029174805
+    },
+    {
+      "text": "体育馆需要提前几天预约",
+      "expected": "Q",
+      "prediction": "Q",
+      "confidence": 0.3836517333984375
+    },
+    {
+      "text": "寝室漏水报修后一直没人来检查",
+      "expected": "C",
+      "prediction": "C",
+      "confidence": 0.6339176297187805
+    },
+    {
+      "text": "操场夜间照明不足，跑步看不清",
+      "expected": "C",
+      "prediction": "C",
+      "confidence": 0.5603052377700806
+    },
+    {
+      "text": "心理咨询老师很认真地听完了我的问题",
+      "expected": "P",
+      "prediction": "P",
+      "confidence": 0.7491059899330139
+    },
+    {
+      "text": "新生答疑群里的回复及时又清楚",
+      "expected": "P",
+      "prediction": "P",
+      "confidence": 0.6141465306282043
+    }
+  ],
+  "demo": {
+    "text": "校园邮箱怎么开通",
+    "expected": "Q",
+    "before": "P",
+    "after": "Q",
+    "after_confidence": 0.5908308029174805
+  },
+  "loss_curve": "artifacts\\sft_lora_qwen25\\loss_curve.png",
+  "adapter_dir": "artifacts\\sft_lora_qwen25\\lora_adapter"
+}
