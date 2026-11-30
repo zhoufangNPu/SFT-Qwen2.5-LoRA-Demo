@@ -1,0 +1,8 @@
+torch>=2.2,<2.6
+transformers>=4.46,<4.56
+peft>=0.13,<0.18
+accelerate>=0.34,<2
+matplotlib>=3.8
+jupyter>=1.0
+nbconvert>=7.0
+
