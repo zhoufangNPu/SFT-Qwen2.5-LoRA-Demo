@@ -1,0 +1,12 @@
+torch==2.4.1
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+matplotlib>=3.8
+jupyter>=1.0
+nbconvert>=7.0
+psutil>=5.9
+
+# CUDA production path only. The pure-PyTorch NF4 reference path does not
+# require bitsandbytes and can run on CPU.
+bitsandbytes>=0.43,<0.46; platform_system != "Windows" or python_version >= "3.10"

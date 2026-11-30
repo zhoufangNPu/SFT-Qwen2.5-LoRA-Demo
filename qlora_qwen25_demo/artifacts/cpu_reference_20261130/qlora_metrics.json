@@ -1,0 +1,301 @@
+{
+  "variant": "qlora",
+  "label": "QLoRA（NF4 4-bit 基座）",
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_source": "C:\\Users\\舟方\\Documents\\ChatGPT\\大模型与应用ppt\\projects\\llm_finetuning_smu_20261129\\model_cache\\Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "quantization": {
+    "method": "pure_pytorch_nf4_reference",
+    "num_quantized_layers": 168,
+    "block_size": 64,
+    "double_quant": 1,
+    "skipped_modules": "lm_head",
+    "linear_original_bytes": 1431306240,
+    "linear_quantized_bytes": 184614912,
+    "linear_compression_ratio": 7.752928647497337,
+    "reconstruction_relative_l2": 0.09649333560795635,
+    "packed_model_storage_bytes": 733657728,
+    "cpu_dequant_cache": 1
+  },
+  "config": {
+    "seed": 42,
+    "epochs": 4,
+    "batch_size": 3,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "max_length": 96,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "nf4_block_size": 64,
+    "nf4_double_quant": true
+  },
+  "load_seconds": 17.495100899999997,
+  "training_seconds": 104.8811541,
+  "optimizer_steps": 24,
+  "total_parameters": 494573440,
+  "trainable_parameters": 1081344,
+  "trainable_ratio": 0.0021864174509654217,
+  "base_storage_bytes": 733657728,
+  "base_storage_mib": 699.6705322265625,
+  "peak_memory_bytes": 2387152896,
+  "peak_memory_mib": 2276.56640625,
+  "peak_memory_kind": "process_rss_sample",
+  "before": {
+    "loss": 1.278161197900772,
+    "accuracy": 0.3333333333333333,
+    "predictions": [
+      {
+        "row": 0,
+        "expected": "Q",
+        "prediction": "P",
+        "confidence": 0.722689688205719
+      },
+      {
+        "row": 1,
+        "expected": "Q",
+        "prediction": "P",
+        "confidence": 0.6345463991165161
+      },
+      {
+        "row": 2,
+        "expected": "C",
+        "prediction": "P",
+        "confidence": 0.6363338232040405
+      },
+      {
+        "row": 0,
+        "expected": "C",
+        "prediction": "P",
+        "confidence": 0.5459015965461731
+      },
+      {
+        "row": 1,
+        "expected": "P",
+        "prediction": "P",
+        "confidence": 0.5481410026550293
+      },
+      {
+        "row": 2,
+        "expected": "P",
+        "prediction": "P",
+        "confidence": 0.7293447256088257
+      }
+    ]
+  },
+  "after": {
+    "loss": 0.6989903450012207,
+    "accuracy": 0.8333333333333334,
+    "predictions": [
+      {
+        "row": 0,
+        "expected": "Q",
+        "prediction": "Q",
+        "confidence": 0.4571484327316284
+      },
+      {
+        "row": 1,
+        "expected": "Q",
+        "prediction": "Q",
+        "confidence": 0.507013738155365
+      },
+      {
+        "row": 2,
+        "expected": "C",
+        "prediction": "P",
+        "confidence": 0.4235333502292633
+      },
+      {
+        "row": 0,
+        "expected": "C",
+        "prediction": "C",
+        "confidence": 0.40247225761413574
+      },
+      {
+        "row": 1,
+        "expected": "P",
+        "prediction": "P",
+        "confidence": 0.6575514078140259
+      },
+      {
+        "row": 2,
+        "expected": "P",
+        "prediction": "P",
+        "confidence": 0.8001189827919006
+      }
+    ]
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8254120647907257,
+      "validation_loss": 1.1507468819618225,
+      "validation_accuracy": 0.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.180614173412323,
+      "validation_loss": 0.8997279703617096,
+      "validation_accuracy": 0.6666666666666666
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9660699963569641,
+      "validation_loss": 0.7985574007034302,
+      "validation_accuracy": 0.6666666666666666
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7698306341965994,
+      "validation_loss": 0.6989903450012207,
+      "validation_accuracy": 0.8333333333333334
+    }
+  ],
+  "step_history": [
+    {
+      "step": 1,
+      "loss": 0.5858208537101746,
+      "grad_norm": 21.93524932861328
+    },
+    {
+      "step": 2,
+      "loss": 2.5674946308135986,
+      "grad_norm": 57.0291633605957
+    },
+    {
+      "step": 3,
+      "loss": 2.9164083003997803,
+      "grad_norm": 74.29190826416016
+    },
+    {
+      "step": 4,
+      "loss": 1.3506830930709839,
+      "grad_norm": 33.14437484741211
+    },
+    {
+      "step": 5,
+      "loss": 2.028078317642212,
+      "grad_norm": 30.883934020996094
+    },
+    {
+      "step": 6,
+      "loss": 1.503987193107605,
+      "grad_norm": 52.75368881225586
+    },
+    {
+      "step": 7,
+      "loss": 1.685935616493225,
+      "grad_norm": 32.2227668762207
+    },
+    {
+      "step": 8,
+      "loss": 1.1987224817276,
+      "grad_norm": 16.01378631591797
+    },
+    {
+      "step": 9,
+      "loss": 1.2436549663543701,
+      "grad_norm": 16.817873001098633
+    },
+    {
+      "step": 10,
+      "loss": 0.9198573231697083,
+      "grad_norm": 9.145384788513184
+    },
+    {
+      "step": 11,
+      "loss": 1.112289547920227,
+      "grad_norm": 6.537929058074951
+    },
+    {
+      "step": 12,
+      "loss": 0.9232251048088074,
+      "grad_norm": 17.352508544921875
+    },
+    {
+      "step": 13,
+      "loss": 1.0738457441329956,
+      "grad_norm": 7.51212215423584
+    },
+    {
+      "step": 14,
+      "loss": 0.9167816638946533,
+      "grad_norm": 14.331198692321777
+    },
+    {
+      "step": 15,
+      "loss": 0.9085362553596497,
+      "grad_norm": 10.518138885498047
+    },
+    {
+      "step": 16,
+      "loss": 0.5763964056968689,
+      "grad_norm": 8.833300590515137
+    },
+    {
+      "step": 17,
+      "loss": 1.0100064277648926,
+      "grad_norm": 7.898599624633789
+    },
+    {
+      "step": 18,
+      "loss": 1.3108534812927246,
+      "grad_norm": 22.829029083251953
+    },
+    {
+      "step": 19,
+      "loss": 0.9475247263908386,
+      "grad_norm": 13.31331729888916
+    },
+    {
+      "step": 20,
+      "loss": 0.8632689118385315,
+      "grad_norm": 9.442883491516113
+    },
+    {
+      "step": 21,
+      "loss": 0.6145212650299072,
+      "grad_norm": 8.482316970825195
+    },
+    {
+      "step": 22,
+      "loss": 0.8337669968605042,
+      "grad_norm": 12.930678367614746
+    },
+    {
+      "step": 23,
+      "loss": 0.38799262046813965,
+      "grad_norm": 10.36185073852539
+    },
+    {
+      "step": 24,
+      "loss": 0.9719092845916748,
+      "grad_norm": 14.458868980407715
+    }
+  ],
+  "demos": [
+    {
+      "text": "校园邮箱怎么开通",
+      "prediction": "Q",
+      "confidence": 0.457144558429718
+    },
+    {
+      "text": "体育馆需要提前几天预约",
+      "prediction": "Q",
+      "confidence": 0.507010281085968
+    },
+    {
+      "text": "寝室漏水报修后一直没人来检查",
+      "prediction": "P",
+      "confidence": 0.42353278398513794
+    }
+  ],
+  "adapter_path": "artifacts\\cpu_reference_20261130\\qlora\\adapter"
+}

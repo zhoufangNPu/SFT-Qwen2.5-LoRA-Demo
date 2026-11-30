@@ -1,4 +1,4 @@
-# Qwen2.5-0.5B-Instruct SFT / LoRA 课堂演示
+# Qwen2.5-0.5B-Instruct SFT / LoRA / QLoRA 课堂演示
 
 这个仓库配套课堂汇报《SFT 如何让模型遵循指令；LoRA、QLoRA 与量化的基本作用》。
 
@@ -9,6 +9,8 @@
 - `P`：表扬
 
 模型首先在一组“指令 + 标准回答”样本上执行 SFT；为了降低课堂设备的资源要求，更新方式采用 LoRA，而不是全参数微调。训练与验证数据完全分开，并记录逐 Epoch 损失。
+
+仓库同时包含一套独立的 QLoRA 对照实验，在相同数据、LoRA 配置和随机种子下比较 FP32 LoRA 与 NF4 4-bit QLoRA。
 
 ## 文件
 
@@ -34,6 +36,29 @@
 - 本次 CUDA 运行耗时：约 7.85 秒（环境相关）
 
 > 6 条验证样本只用于验证课堂演示流程，不用于证明通用能力。
+
+## QLoRA 对照实验
+
+完整交付位于 [`qlora_qwen25_demo/`](qlora_qwen25_demo/)：
+
+- [Qwen2.5 QLoRA Notebook](qlora_qwen25_demo/Qwen2.5_QLoRA_Comparison.ipynb)
+- [训练与验证曲线](qlora_qwen25_demo/assets/training_curves.png)
+- [静态存储对比](qlora_qwen25_demo/assets/storage_comparison.png)
+- [实验报告](qlora_qwen25_demo/EXPERIMENT_REPORT.md)
+- [可复现训练代码](qlora_qwen25_demo/qlora_compare.py)
+
+本次真实 CPU 参考实验使用 NF4 分块量化、双重量化和 LoRA rank 8：
+
+| 方案 | 最终验证损失 | 最终准确率 | 静态基座存储 |
+|---|---:|---:|---:|
+| LoRA（FP32） | 0.2322 | 100.0% | 1888.7 MiB |
+| QLoRA（NF4） | 0.6990 | 83.3% | 699.7 MiB |
+
+QLoRA 将静态基座存储降低约 63%，但 6 条验证样本上的准确率下降 16.7 个百分点。由于 1 条样本差异就会造成该幅度变化，结果仅说明当前小样本配置下的可观察影响，不能据此判断 QLoRA 的普遍优劣。
+
+![QLoRA 训练曲线](qlora_qwen25_demo/assets/training_curves.png)
+
+![QLoRA 配置代码截图](qlora_qwen25_demo/assets/code_01_qlora_config.png)
 
 ### 训练与验证损失
 
